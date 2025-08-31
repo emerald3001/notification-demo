@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Demo</title>
+</head>
+<body>
+  <h2>Notification Test</h2>
+  <button onclick="sendNotification()">Send Notification</button>
+
+  <script>
+    // Ask for permission on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      if (Notification.permission !== "granted") {
+        Notification.requestPermission();
+      }
+    });
+
+    // Function to send the notification
+    function sendNotification() {
+      if (Notification.permission === "granted") {
+        new Notification("⚠️ Virus Alert!", {
+          body: "Your device might be at risk. Click to scan now.",
+          icon: "https://cdn-icons-png.flaticon.com/512/564/564619.png"
+        });
+      } else {
+        alert("Notification permission not granted.");
+      }
+    }
+  </script>
+</body>
+</html>
